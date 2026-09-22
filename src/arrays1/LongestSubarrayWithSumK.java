@@ -12,7 +12,7 @@ public class LongestSubarrayWithSumK {
         int k = 3;
         for(int i = 0; i < arr.length; i++){
             sum += arr[i];
-            if(sum ==k) {
+            if(sum == k) {
                 len = Math.max(len, i+1);
             }
 
@@ -31,22 +31,25 @@ public class LongestSubarrayWithSumK {
 
 
         //Two Pointer Approach
-        sum = arr[0];
-        len = 0;
-        k = 6;
-        int j = 0;
-        for(int i = 1; i < arr.length; i++){
-            while(j <= i && sum > k){
-                sum -= arr[j++];
-            }
-            if(sum == k){
-                len = Math.max(len, i - j + 1);
-            }
-            i++;
-            if(i < arr.length) sum += arr[i];
-        }
-        System.out.println(len);
+
     }
 
-
+    static int twoPointer(int a[], int k ){
+         int left = 0, right = 0;
+         long sum = a[0];
+         int maxLen = 0;
+         int n = a.length;
+         while(right<n){
+             while (left <= right && sum > k){
+                 sum -= a[left];
+                 left++;
+             }
+             if(sum == k ){
+                 maxLen = Math.max(maxLen, right - left + 1);
+             }
+             right++;
+             if(right < n) sum += a[right];
+         }
+         return maxLen;
+    }
 }
