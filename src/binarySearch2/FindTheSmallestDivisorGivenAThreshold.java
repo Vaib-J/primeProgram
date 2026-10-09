@@ -7,36 +7,37 @@ public class FindTheSmallestDivisorGivenAThreshold {
         System.out.println(smallestDivisor(nums, t));
     }
     static int smallestDivisor(int[] nums, int threshold) {
-        int totalSum = 0;
-        int low = 0;
+        int low = 1;
+        int n = nums.length;
         int high = Integer.MIN_VALUE;
-        for(int num : nums){
-            totalSum += num;
-            high = Math.max(high, num);
+
+        for(int i =0; i < n; i++){
+            high = Math.max(high, nums[i]);
         }
-        if(threshold >= totalSum) return 1;
-        if (threshold == nums.length) {
-            return high;
-        }
-        int ans = 0;
         while(low <= high){
             int mid = low + (high - low) / 2;
-
-            if(sum(nums, mid) <= threshold){
-                ans = mid;
-                high = mid;
+            if(sum(nums, mid, threshold)){
+                high = mid  - 1;
             } else {
                 low = mid + 1;
             }
         }
-        return ans;
+        return low;
     }
 
-    static int sum(int[] nums, int d){
+    static boolean sum(int[] nums, int d, int t){
         int ans = 0;
         for(int i = 0; i < nums.length; i++){
             ans += (int) Math.ceil((double)nums[i] / (double) d );
+            if (ans > t) return false;
         }
-        return ans;
+        return ans <= t;
     }
+//    static int sum(int[] nums, int d){
+//        int ans = 0;
+//        for(int i = 0; i < nums.length; i++){
+//            ans += (int) Math.ceil((double)nums[i] / (double) d );
+//        }
+//        return ans;
+//    }
 }
