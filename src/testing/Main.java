@@ -5,12 +5,16 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
+
         List<List<Integer>> ans = generate(30);
+
     }
     public static List<List<Integer>> generate(int numRows) {
         List<List<Integer>> ans = new ArrayList<>();
         generateHelper(numRows, ans);
         return ans;
+
+
     }
     public static void generateHelper(int rows, List<List<Integer>> ans){
 
